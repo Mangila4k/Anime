@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haikyu Volleyball</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+  <div class="logo">KARASUNO</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#character">Character</a> <!-- fixed -->
+  </nav>
+  <div class="header-right"></div>
+</header>
+
+  <!-- Home Section -->
+  <section id="home" class="home">
+    <div class="home-text">
+      <h1>Welcome to Karasuno!!</h1>
+      <p>The "Flightless Crows" soaring high once again. Experience the energy, passion, and teamwork of Karasuno Volleyball.</p>
+      <a href="#about" class="btn">Learn More</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Karasuno</h2>
+    <p>
+      Karasuno High School's Volleyball Club is known for its determination and underdog spirit. 
+      Despite being called the "Flightless Crows," the team never gives up and rises to any challenge, 
+      led by players with unique skills and unshakable teamwork.
+    </p>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery-container">
+    <img src="images/image.png" alt="Hinata Shoyo">
+    <img src="images/kageyama.png" alt="Kageyama Tobio">
+    <img src="images/team.png" alt="Karasuno Team">
+    <img src="images/nishinoya.png" alt="Nishinoya">
+  </div>
+</section>
+
+  <!-- Character Section -->
+<section class="hero" id="character">
+  <div class="text">
+    <h1>Shoyo Hinata</h1>
+    <p class="role">Middle Blocker</p>
+    <p>Hinata is known for his incredible jumping ability and determination to become a strong volleyball player.</p>
+    <ul>
+      <li>Height: 162.8 cm</li>
+      <li>Position: Middle Blocker</li>
+      <li>Team: Karasuno High</li>
+    </ul>
+  </div>
+  <div class="hero-img">
+    <img src="images/image.png" alt="Hinata Shoyo">
+  </div>
+</section>
+
+
+  <!-- Character Cards -->
+  <section class="characters">
+    <div class="card">
+      <img src="images/takish.png" alt="Tsukishima Kei">
+      <h3>Tsukishima Kei</h3>
+      <p>Middle Blocker</p>
+      <a href="#">Read More</a>
+    </div>
+    <div class="card">
+      <img src="images/nishinoya.png" alt="Nishinoya Yuu">
+      <h3>Nishinoya Yuu</h3>
+      <p>Libero</p>
+      <a href="#">Read More</a>
+    </div>
+    <div class="card">
+      <img src="images/kageyama.png" alt="Kageyama Tobio">
+      <h3>Kageyama Tobio</h3>
+      <p>Setter</p>
+      <a href="#">Read More</a>
+    </div>
+  </section>
+
+   <div class="timeline">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const dots = document.querySelectorAll(".timeline span");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      dots.forEach((dot, index) => {
+        dot.classList.remove("active");
+      });
+
+      if (current === "home") dots[0].classList.add("active");
+      if (current === "about") dots[1].classList.add("active");
+      if (current === "gallery") dots[2].classList.add("active");
+      if (current === "character") dots[3].classList.add("active");
+    });
+  </script>
+</body>
+</html>
